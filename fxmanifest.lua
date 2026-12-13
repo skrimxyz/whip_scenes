@@ -4,7 +4,7 @@ lua54 'yes'
 
 name 'whip_scenes'
 description 'RP scenes: a short text placed where the player looks, seen in the world by everyone near it'
-version '2.6.7'
+version '1.0.0'
 
 dependency 'whip_core'      -- a whip_core restart restarts this resource too
 dependency 'oxmysql'
