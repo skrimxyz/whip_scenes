@@ -1,0 +1,124 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>whip_scenes</title>
+<link rel="stylesheet" href="https://cfx-nui-whip_core/html/css/fonts.css">
+<link rel="stylesheet" href="https://cfx-nui-whip_core/html/css/base.css">
+<script src="https://cfx-nui-whip_core/html/js/caps.js"></script>
+<script src="https://cfx-nui-whip_core/html/js/page-tools.js"></script>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div id="panel" class="sc-panel">
+    <div class="sc-card">
+        <div class="sc-head">
+            <span class="sc-title" id="title">Scene</span>
+            <span class="sc-head-side">
+                <button class="sc-edit-btn" id="editBtn" type="button">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l.8-3.4L13.6 3.8l2.6 2.6-8.8 8.8L4 16zM11.8 5.6l2.6 2.6"/></svg>
+                    Edit a scene
+                </button>
+                <button class="sc-edit-btn" id="reportBtn" type="button">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 17V3.5M5 4h9.5l-2 3.5 2 3.5H5"/></svg>
+                    Report
+                </button>
+                <span class="sc-count" id="count">0 / 120</span>
+            </span>
+        </div>
+        <div class="sc-fieldwrap">
+            <label class="sc-field">
+                <textarea id="text" class="sc-input" rows="1" maxlength="240" spellcheck="false" autocomplete="off"
+                          placeholder="What is happening here?" data-font="clean"></textarea>
+                <span class="sc-styles" id="styles">
+                    <button class="sc-style" type="button" data-bit="1" title="Bold (Ctrl+B)"><b>B</b></button>
+                    <button class="sc-style" type="button" data-bit="2" title="Italic (Ctrl+I)"><i>I</i></button>
+                    <button class="sc-style" type="button" data-bit="4" title="Underline (Ctrl+U)"><u>U</u></button>
+                </span>
+                <button class="sc-font-btn" id="fontBtn" type="button" title="Font">
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M3.5 5.5V4h9v1.5M8 4v12M6 16h4M12.5 10.5V9.5h5v1M15 9.5V16M13.8 16h2.4"/>
+                    </svg>
+                </button>
+            </label>
+            <div class="sc-fonts" id="fontMenu">
+                <div class="sc-fonts-title">Font</div>
+                <div id="fontList"></div>
+            </div>
+        </div>
+        <div class="sc-colors" id="colors">
+            <span class="sc-label">Colour</span>
+            <div class="sc-swatches" id="swatches"></div>
+        </div>
+        <div class="sc-picker" id="picker">
+            <div class="sc-sv" id="sv"><span class="sc-knob" id="svKnob"></span></div>
+            <div class="sc-side">
+                <div class="sc-hue" id="hue"><span class="sc-knob" id="hueKnob"></span></div>
+                <div class="sc-hexrow">
+                    <span class="sc-chip" id="chip">Aa</span>
+                    <label class="sc-hex"><span>#</span><input id="hex" maxlength="6" spellcheck="false" autocomplete="off"></label>
+                </div>
+            </div>
+        </div>
+        <div class="sc-bgs">
+            <span class="sc-label">Background</span>
+            <div class="sc-bg-set" id="bgs"></div>
+        </div>
+        <div class="sc-opts">
+            <div class="sc-sizes">
+                <span class="sc-label">Size</span>
+                <div class="sc-size-set" id="sizes">
+                    <button class="sc-size" type="button" data-size="small" title="Small"><span>A</span></button>
+                    <button class="sc-size" type="button" data-size="medium" title="Medium"><span>A</span></button>
+                    <button class="sc-size" type="button" data-size="large" title="Large"><span>A</span></button>
+                </div>
+            </div>
+            <div class="sc-aligns">
+                <span class="sc-label">Align</span>
+                <div class="sc-align-set" id="aligns">
+                    <button class="sc-align" type="button" data-align="left" title="Left">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M2 6.5h8M2 9.5h12M2 12.5h7"/></svg>
+                    </button>
+                    <button class="sc-align" type="button" data-align="center" title="Centre">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M4 6.5h8M2 9.5h12M4.5 12.5h7"/></svg>
+                    </button>
+                    <button class="sc-align" type="button" data-align="right" title="Right">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M6 6.5h8M2 9.5h12M7 12.5h7"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="sc-stay">
+            <span class="sc-label">Stays</span>
+            <span class="sc-left" id="left"></span>
+            <div class="sc-stay-set" id="stay"></div>
+        </div>
+        <div class="sc-row">
+            <div class="sc-tabs">
+                <button class="sc-tab" data-mode="face">Facing you</button>
+                <button class="sc-tab" data-mode="flat">On the surface</button>
+            </div>
+            <div class="sc-buttons">
+                <button class="sc-btn sc-btn-ghost sc-btn-danger" id="remove">Remove</button>
+                <button class="sc-btn sc-btn-ghost" id="cancel">Cancel</button>
+                <button class="sc-btn sc-btn-primary" id="next">Place it</button>
+            </div>
+        </div>
+    </div>
+    <div class="sc-strip">
+        <span class="sc-aim" id="aim">Look at a spot near you</span>
+        <span class="sc-keys sc-keys-place">
+            <kbd>Click</kbd> place <kbd>Tab</kbd> turn <kbd>Shift</kbd> cursor <kbd>Esc</kbd> cancel
+        </span>
+        <span class="sc-keys sc-keys-pick">
+            <kbd>Click</kbd> <span id="pickVerb">edit</span> <kbd>Shift</kbd> back <kbd>Esc</kbd> back
+        </span>
+        <span class="sc-keys sc-keys-edit">
+            <kbd>Enter</kbd> save <kbd>Shift</kbd> cursor <kbd>Esc</kbd> cancel
+        </span>
+    </div>
+</div>
+<script src="panel.js"></script>
+</body>
+</html>

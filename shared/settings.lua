@@ -1,0 +1,37 @@
+Whip.configPage({
+    label = 'Scenes',
+    groups = {
+        { label = 'Players', settings = {
+            { key = 'MaxLength', type = 'int', min = 10, max = 150, unit = 'chars', label = 'Longest scene',
+              help = 'How many characters one scene may have.' },
+            { key = 'PerPlayer', type = 'int', min = 1, max = 20, label = 'Scenes per character',
+              help = 'How many scenes one character may have up at once.' },
+            { key = 'Lifetime', type = 'int', min = 1, max = 1440, unit = 'min', label = 'Longest lifetime',
+              help = 'The longest a scene may stay. Players pick in the panel: 1 h, 6 h, 12 h, 24 h, up to this. Scenes are kept over a restart until they run out.' },
+            { key = 'Permanent', type = 'bool', label = 'Permanent scenes',
+              help = 'Players may also pick Permanent: the scene stays, over restarts, until its owner or staff removes it. It still counts in Scenes per character.' },
+            { key = 'Colors', type = 'bool', label = 'Coloured text',
+              help = 'Players may pick the colour of their scene\'s text. Off: every scene is white.' },
+        } },
+        { label = 'Moderation', settings = {
+            { key = 'BannedWords', type = 'list', minItems = 0, maxItems = 200, sides = 'server',
+              item = { type = 'string', maxLen = 40 },
+              label = 'Banned words',
+              help = 'Words or phrases split by commas. A scene that holds one, as a word of its own, is refused (placing and editing). Capitals do not matter.' },
+            { key = 'AreaMax', type = 'int', min = 0, max = 50, label = 'Scenes per area', sides = 'server',
+              help = 'At most this many scenes within the radius below, whoever put them. 0: no limit. Players with Scene moderator are not held to it.' },
+            { key = 'AreaRadius', type = 'number', min = 1, max = 50, step = 0.5, unit = 'm', label = 'Area radius', sides = 'server',
+              help = 'How far round a new scene the ones already up are counted.' },
+            { key = 'HistoryDays', type = 'int', min = 1, max = 90, unit = 'days', label = 'Keep history for', sides = 'server',
+              help = 'Every scene placed, edited, removed or run out is written down for /w → Scenes → History, and kept this long.' },
+        } },
+        { label = 'In the world', settings = {
+            { key = 'DrawDistance', type = 'number', min = 3, max = 25, step = 0.5, unit = 'm', label = 'Seen from',
+              help = 'Scenes are drawn within this distance, only where nothing is in the way.' },
+            { key = 'Reach', type = 'number', min = 2, max = 15, step = 0.5, unit = 'm', label = 'Placing reach',
+              help = 'How far from the player a scene may be put.' },
+            { key = 'Size', type = 'number', min = 0.5, max = 2, step = 0.05, label = 'Text size',
+              help = 'Medium in the panel. Small is 70 % of it, large 140 %.' },
+        } },
+    },
+})

@@ -1,0 +1,26 @@
+/* Barlow Condensed 800 Italic is bundled in html/fonts (SIL OFL 1.1); the rest come from whip_core or Windows. */
+@font-face { font-family: 'Scene Condensed'; font-weight: 700; font-display: block; src: url('https://cfx-nui-whip_core/html/fonts/barlowcondensed-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Scene Condensed'; font-weight: 700; font-display: block; src: url('https://cfx-nui-whip_core/html/fonts/barlowcondensed-700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Scene Poster'; font-weight: 100 900; font-display: block; src: url('https://cfx-nui-whip_core/html/fonts/bigshoulders-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Scene Poster'; font-weight: 100 900; font-display: block; src: url('https://cfx-nui-whip_core/html/fonts/bigshoulders-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: 'Scene Soft'; font-style: normal; font-weight: 200 800; font-display: block; src: url('https://cfx-nui-whip_core/html/fonts/plusjakarta-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Scene Soft'; font-style: normal; font-weight: 200 800; font-display: block; src: url('https://cfx-nui-whip_core/html/fonts/plusjakarta-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Scene Sport'; font-style: italic; font-weight: 800; font-display: block; src: url('fonts/barlowcondensed-800i-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Scene Sport'; font-style: italic; font-weight: 800; font-display: block; src: url('fonts/barlowcondensed-800i-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+[data-font="clean"]       { font-family: 'Barlow', 'Segoe UI', sans-serif; font-weight: 600; letter-spacing: 0; }
+[data-font="condensed"]   { font-family: 'Scene Condensed', 'Arial Narrow', sans-serif; font-weight: 700; letter-spacing: 0.01em; }
+[data-font="poster"]      { font-family: 'Scene Poster', Impact, sans-serif; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+[data-font="serif"]       { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: 0; }
+[data-font="typewriter"]  { font-family: 'Courier New', Consolas, monospace; font-weight: 700; letter-spacing: 0; }
+[data-font="handwritten"] { font-family: 'Segoe Script', 'Segoe Print', cursive; font-weight: 400; letter-spacing: 0; }
+[data-font="modern"]      { font-family: 'Bricolage Grotesque', 'Segoe UI', sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+[data-font="soft"]        { font-family: 'Scene Soft', 'Segoe UI', sans-serif; font-weight: 600; letter-spacing: 0; }
+[data-font="sport"]       { font-family: 'Scene Sport', 'Arial Narrow', sans-serif; font-weight: 800; font-style: italic; letter-spacing: 0.01em; text-transform: uppercase; }
+[data-font="signage"]     { font-family: Bahnschrift, 'DIN Alternate', 'Arial Narrow', sans-serif; font-weight: 600; letter-spacing: 0.02em; }
+[data-font="headline"]    { font-family: Impact, 'Haettenschweiler', sans-serif; font-weight: 400; letter-spacing: 0.02em; }
+[data-font="marker"]      { font-family: 'Ink Free', 'Segoe Print', cursive; font-weight: 400; letter-spacing: 0; }
+[data-font="doodle"]      { font-family: 'MV Boli', 'Segoe Print', cursive; font-weight: 400; letter-spacing: 0; }
+[data-font="comic"]       { font-family: 'Comic Sans MS', 'Segoe Print', cursive; font-weight: 700; letter-spacing: 0; }
+[data-font="elegant"]     { font-family: Gabriola, 'Palatino Linotype', serif; font-weight: 400; letter-spacing: 0.01em; font-size-adjust: 0.5; }

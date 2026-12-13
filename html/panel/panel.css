@@ -1,0 +1,811 @@
+/* The /scene panel: whip's tokens (base.css) and the /whip panel's vocabulary (display title, field capsule, white pill
+   for the primary action and the chosen tab, keycaps), flat against the top edge. While placing, the card stops taking
+   the mouse and a strip hangs under it with the keys. No shadow, glow or blur. */
+
+.sc-panel {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    width: 480px;
+    line-height: 1.35;
+    zoom: calc(var(--ui-scale) * 1.6);
+    transform: translate(-50%, -110%);
+    opacity: 0;
+    transition: transform 0.28s var(--ui-ease), opacity var(--ui-fade) ease;
+}
+.sc-panel.open { transform: translate(-50%, 0); opacity: 1; }
+
+.sc-card {
+    position: relative;
+    z-index: 1;
+    padding: var(--ui-sp-6) var(--ui-sp-7) var(--ui-sp-6);
+    background: var(--ui-surface-solid);
+    border: 1px solid var(--ui-border);
+    border-top: none;
+    border-radius: 0 0 var(--ui-radius-panel) var(--ui-radius-panel);
+}
+
+.sc-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: var(--ui-sp-5);
+}
+.sc-title {
+    font-family: var(--ui-font-display);
+    font-weight: var(--ui-fw-display);
+    font-size: var(--ui-fs-xl);
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+}
+.sc-count {
+    font-size: var(--ui-fs-sm);
+    font-weight: var(--ui-fw-semibold);
+    color: var(--ui-text-label);
+    font-variant-numeric: tabular-nums;
+}
+.sc-count.full { color: var(--ui-warning); }
+
+/* Edit a scene: the cursor goes and the player clicks one of their scenes in the world. */
+.sc-head-side { display: flex; align-items: center; gap: var(--ui-sp-5); }
+.sc-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ui-sp-2);
+    padding: var(--ui-sp-1) var(--ui-sp-4);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--ui-text-mid);
+    font-family: var(--ui-font);
+    font-size: var(--ui-fs-xs);
+    font-weight: var(--ui-fw-semibold);
+    line-height: inherit;
+    cursor: pointer;
+    transition: background 0.16s var(--ui-ease), color 0.16s var(--ui-ease);
+}
+.sc-edit-btn svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.sc-edit-btn:hover { background: var(--ui-surface-hover-strong); color: var(--ui-text); }
+.sc-panel.placing .sc-edit-btn, .sc-panel.editing .sc-edit-btn, .sc-panel.reporting .sc-edit-btn { display: none; }
+
+.sc-field {
+    display: flex;
+    align-items: center;
+    min-height: 38px;
+    padding: var(--ui-sp-2) var(--ui-sp-6);
+    background: var(--ui-slot-bg);
+    border: 1px solid var(--ui-border-hover);
+    border-radius: var(--ui-radius-row);
+    transition: border-color 0.15s ease;
+}
+.sc-field:focus-within { border-color: var(--ui-ring); }
+.sc-input {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--ui-text);
+    font-size: var(--ui-fs-body-lg);
+    line-height: 1.35;
+    padding: 2px 0;
+    resize: none;
+    overflow: hidden;
+    white-space: pre-wrap;
+}
+.sc-input::placeholder { font-family: var(--ui-font); font-weight: var(--ui-fw-medium); text-transform: none; letter-spacing: 0; }
+
+/* bold, italic, underline: three small toggles before the font button, shown on the text as you write */
+.sc-styles {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 2px;
+    margin: 0 var(--ui-sp-3) 0 var(--ui-sp-4);
+    padding-right: var(--ui-sp-3);
+    border-right: 1px solid var(--ui-border-hover);
+}
+.sc-style {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--ui-radius-xs);
+    background: none;
+    color: var(--ui-text-mid);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+.sc-style b { font-weight: 800; }
+.sc-style u { text-underline-offset: 2px; }
+.sc-style:hover { color: var(--ui-text); background: rgba(255, 255, 255, 0.06); }
+.sc-style.on, .sc-style.on:hover { color: var(--ui-pill-ink); background: var(--ui-pill); }
+.sc-input.bold { font-weight: 800; }
+.sc-input.italic { font-style: italic; }
+.sc-input.underline { text-decoration: underline; text-underline-offset: 3px; }
+.sc-panel.placing .sc-styles, .sc-panel.reporting .sc-styles { display: none; }
+.sc-panel.reporting .sc-input { font-weight: inherit; font-style: normal; text-decoration: none; }
+
+/* the font button sits at the end of the field; its menu drops under it, each font named in its own face */
+.sc-fieldwrap { position: relative; }
+.sc-font-btn {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin-right: calc(-1 * var(--ui-sp-3));
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--ui-radius-xs);
+    background: none;
+    color: var(--ui-text-mid);
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.sc-font-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sc-font-btn:hover { color: var(--ui-text); background: rgba(255, 255, 255, 0.06); }
+.sc-font-btn.open { color: var(--ui-pill-ink); background: var(--ui-pill); border-color: var(--ui-pill); }
+
+.sc-fonts {
+    position: absolute;
+    top: calc(100% + var(--ui-sp-2));
+    right: 0;
+    z-index: 5;
+    width: 340px;
+    padding: var(--ui-sp-3);
+    background: var(--ui-surface-solid);
+    border: 1px solid var(--ui-border-hover);
+    border-radius: var(--ui-radius-row);
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+    transform-origin: top right;
+    pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.24s var(--ui-ease);
+}
+.sc-fonts.open { opacity: 1; transform: none; pointer-events: auto; }
+.sc-fonts-title {
+    padding: var(--ui-sp-1) var(--ui-sp-4) var(--ui-sp-3);
+    font-size: var(--ui-fs-xs);
+    font-weight: var(--ui-fw-semibold);
+    color: var(--ui-text-label);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.sc-font-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: var(--ui-sp-3) var(--ui-sp-4);
+    border: none;
+    border-radius: var(--ui-radius-xs);
+    background: none;
+    color: var(--ui-text-mid);
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+.sc-font-opt:hover { background: var(--ui-surface-hover-strong); color: var(--ui-text); }
+.sc-font-opt.on { color: var(--ui-text); }
+.sc-font-name { font-size: var(--ui-fs-body-lg); line-height: 1.2; }
+.sc-font-tick {
+    width: 9px;
+    height: 5px;
+    margin-left: var(--ui-sp-4);
+    border: 2px solid currentColor;
+    border-top: none;
+    border-right: none;
+    transform: rotate(-45deg) translateY(-1px);
+    opacity: 0;
+}
+.sc-font-opt.on .sc-font-tick { opacity: 1; }
+.sc-input::placeholder { color: var(--ui-text-mid); }
+.sc-input:disabled { color: var(--ui-text); }
+
+.sc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-sp-4);
+    margin-top: var(--ui-sp-5);
+}
+.sc-tabs, .sc-buttons { display: flex; gap: var(--ui-sp-2); }
+.sc-buttons { flex: 1; justify-content: flex-end; }
+
+.sc-tab, .sc-btn {
+    border: 1px solid transparent;
+    font-family: var(--ui-font);
+    font-size: var(--ui-fs-sm);
+    font-weight: var(--ui-fw-semibold);
+    line-height: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.16s var(--ui-ease), color 0.16s var(--ui-ease), border-color 0.16s var(--ui-ease);
+}
+
+.sc-tab {
+    padding: var(--ui-sp-2) var(--ui-sp-6);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--ui-text-mid);
+}
+.sc-tab:hover { background: var(--ui-surface-hover-strong); color: var(--ui-text); }
+.sc-tab.on, .sc-tab.on:hover { background: var(--ui-pill); color: var(--ui-pill-ink); font-weight: var(--ui-fw-bold); }
+
+.sc-btn {
+    padding: var(--ui-sp-3) var(--ui-sp-6);
+    border-radius: var(--ui-radius-row);
+    font-weight: var(--ui-fw-bold);
+}
+.sc-btn-primary { background: var(--ui-pill); border-color: var(--ui-pill); color: var(--ui-pill-ink); }
+.sc-btn-primary:hover { background: var(--ui-pill-hover); border-color: var(--ui-pill-hover); }
+.sc-btn-primary:disabled { opacity: 0.4; cursor: default; }
+.sc-btn-ghost { background: none; color: var(--ui-text-mid); }
+.sc-btn-ghost:hover { color: var(--ui-text); border-color: var(--ui-border-hover); }
+.sc-btn-danger { display: none; margin-right: auto; color: var(--ui-text-label); }
+.sc-btn-danger:hover, .sc-btn-danger.armed { color: var(--ui-error); border-color: currentColor; }
+.sc-panel.editing .sc-btn-danger { display: inline-block; }
+
+/* Colour: a few ready swatches and one of your own, which opens the picker (saturation/brightness square, hue bar,
+   hex). The square stops at 35 % brightness, so every colour still reads on the scene's dark plate. */
+.sc-colors {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--ui-sp-5);
+}
+.sc-label {
+    font-size: var(--ui-fs-sm);
+    font-weight: var(--ui-fw-semibold);
+    color: var(--ui-text-label);
+}
+.sc-swatches { display: flex; align-items: center; gap: var(--ui-sp-2); }
+.sc-swatch {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid var(--ui-border-hover);
+    border-radius: 999px;
+    background: var(--c);
+    cursor: pointer;
+    transition: transform 0.14s var(--ui-ease), border-color 0.14s var(--ui-ease);
+}
+.sc-swatch:hover { transform: scale(1.1); }
+.sc-swatch.on { border: 2px solid var(--ui-pill); outline: 2px solid var(--ui-surface-solid); outline-offset: -4px; }
+.sc-swatch.own {
+    background: conic-gradient(#ff6b6b, #ffd166, #5fe0b0, #6cb8ff, #b18cff, #ff7eb6, #ff6b6b);
+}
+.sc-swatch.own::after {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border-radius: 999px;
+    background: var(--c, var(--ui-surface-solid));
+}
+.sc-swatch.own.open { border-color: var(--ui-pill); }
+
+/* folds open: height, gap above, padding and border grow together, the content fades in a beat later */
+.sc-picker {
+    display: flex;
+    gap: var(--ui-sp-5);
+    max-height: 0;
+    margin-top: 0;
+    padding: 0 var(--ui-sp-4);
+    overflow: hidden;
+    background: var(--ui-slot-bg);
+    border: 1px solid transparent;
+    border-width: 0 1px;
+    border-radius: var(--ui-radius-row);
+    opacity: 0;
+    transition: max-height 0.3s var(--ui-ease), margin-top 0.3s var(--ui-ease), padding 0.3s var(--ui-ease), border-width 0.3s var(--ui-ease),
+        border-color 0.2s ease, opacity 0.18s ease;
+}
+.sc-picker.open {
+    max-height: 116px;   /* 96 px square + padding + border */
+    margin-top: var(--ui-sp-4);
+    padding: var(--ui-sp-4);
+    border-color: var(--ui-border);
+    border-width: 1px;
+    opacity: 1;
+    transition: max-height 0.3s var(--ui-ease), margin-top 0.3s var(--ui-ease), padding 0.3s var(--ui-ease), border-width 0.3s var(--ui-ease),
+        border-color 0.2s ease, opacity 0.22s ease 0.08s;
+}
+.sc-picker > * { transform: translateY(-6px); transition: transform 0.3s var(--ui-ease); }
+.sc-picker.open > * { transform: none; }
+.sc-sv {
+    position: relative;
+    flex: 0 0 168px;
+    height: 96px;
+    border-radius: var(--ui-radius-xs);
+    background:
+        linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.65)),
+        linear-gradient(to right, #fff, hsl(var(--h, 0), 100%, 50%));
+    cursor: crosshair;
+    touch-action: none;
+}
+.sc-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+}
+.sc-hue {
+    position: relative;
+    height: 14px;
+    border-radius: 999px;
+    background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+    cursor: pointer;
+    touch-action: none;
+}
+.sc-knob {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: var(--c, transparent);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+.sc-hue .sc-knob { top: 50%; }
+.sc-hexrow { display: flex; align-items: center; gap: var(--ui-sp-3); }
+.sc-chip {
+    flex: 0 0 auto;
+    padding: var(--ui-sp-2) var(--ui-sp-5);
+    border: 1px solid var(--ui-border-hover);
+    border-radius: var(--ui-radius-row);
+    background: rgba(10, 12, 18, 0.75);
+    color: var(--c, #fff);
+    font-weight: var(--ui-fw-bold);
+}
+.sc-hex {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    padding: var(--ui-sp-2) var(--ui-sp-4);
+    border: 1px solid var(--ui-border-hover);
+    border-radius: var(--ui-radius-row);
+    color: var(--ui-text-label);
+    font-weight: var(--ui-fw-semibold);
+    transition: border-color 0.15s ease;
+}
+.sc-hex:focus-within { border-color: var(--ui-ring); }
+.sc-hex.bad { border-color: var(--ui-warning); }
+.sc-hex input {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--ui-text);
+    font-family: var(--ui-font);
+    font-size: var(--ui-fs-sm);
+    font-weight: var(--ui-fw-semibold);
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+}
+.sc-panel.nocolors .sc-colors,
+.sc-panel.nocolors .sc-picker { display: none; }
+
+/* a whip checkbox: an empty square that turns into the white pill with a dark tick */
+.sc-opts {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--ui-sp-5);
+}
+.sc-check {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ui-sp-4);
+    cursor: pointer;
+    user-select: none;
+}
+.sc-check input { position: absolute; opacity: 0; pointer-events: none; }
+.sc-box {
+    position: relative;
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--ui-border-hover);
+    border-radius: var(--ui-radius-xs);
+    background: rgba(255, 255, 255, 0.03);
+    transition: background 0.16s var(--ui-ease), border-color 0.16s var(--ui-ease);
+}
+.sc-check:hover .sc-box { border-color: rgba(255, 255, 255, 0.28); }
+.sc-check input:checked + .sc-box { background: var(--ui-pill); border-color: var(--ui-pill); }
+.sc-box::after {
+    content: '';
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: 8px;
+    height: 4px;
+    border: 2px solid var(--ui-pill-ink);
+    border-top: none;
+    border-right: none;
+    transform: translate(-50%, -50%) rotate(-45deg) scale(0.4);
+    opacity: 0;
+    transition: transform 0.18s var(--ui-ease), opacity 0.12s ease;
+}
+.sc-check input:checked + .sc-box::after { transform: translate(-50%, -50%) rotate(-45deg) scale(1); opacity: 1; }
+.sc-check-text {
+    font-size: var(--ui-fs-sm);
+    font-weight: var(--ui-fw-semibold);
+    color: var(--ui-text-mid);
+    transition: color 0.16s ease;
+}
+.sc-check:hover .sc-check-text, .sc-check input:checked ~ .sc-check-text { color: var(--ui-text); }
+
+/* Size: three letters that grow, like the text will in the world. */
+.sc-sizes { display: flex; align-items: center; gap: var(--ui-sp-4); }
+.sc-size-set { display: flex; align-items: flex-end; gap: var(--ui-sp-1); }
+.sc-size {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--ui-radius-xs);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--ui-text-mid);
+    font-family: var(--ui-font);
+    font-weight: var(--ui-fw-bold);
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.16s var(--ui-ease), color 0.16s var(--ui-ease);
+}
+.sc-size[data-size="small"] span { font-size: 11px; }
+.sc-size[data-size="medium"] span { font-size: 15px; }
+.sc-size[data-size="large"] span { font-size: 20px; }
+.sc-size:hover { background: var(--ui-surface-hover-strong); color: var(--ui-text); }
+.sc-size.on, .sc-size.on:hover { background: var(--ui-pill); color: var(--ui-pill-ink); }
+
+/* Editing a placed scene: it stays where and how it stands, so only its text and look are offered. */
+.sc-panel.editing .sc-tabs { display: none; }
+.sc-strip .sc-keys-edit, .sc-panel.editing .sc-keys-place, .sc-panel.editing .sc-aim { display: none; }
+.sc-panel.editing .sc-strip .sc-keys-edit { display: flex; }
+.sc-strip .sc-keys-pick, .sc-panel.picking .sc-keys-place, .sc-panel.picking .sc-fieldwrap, .sc-panel.picking .sc-row { display: none; }
+.sc-panel.picking .sc-strip .sc-keys-pick { display: flex; }
+.sc-panel.picking .sc-head { margin-bottom: 0; }
+
+/* Placing: the card is a label of what is being placed; the strip says the keys. */
+.sc-panel.placing .sc-card { pointer-events: none; }
+.sc-panel.placing .sc-buttons,
+.sc-panel.placing .sc-colors,
+.sc-panel.placing .sc-opts,
+.sc-panel.placing .sc-font-btn,
+.sc-panel.placing .sc-fonts,
+.sc-panel.placing .sc-picker,
+.sc-panel.placing .sc-count { display: none; }
+
+.sc-strip {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-sp-4);
+    width: calc(100% - 2 * var(--ui-sp-6));
+    margin: -1px auto 0;
+    padding: var(--ui-sp-4) var(--ui-sp-6);
+    background: var(--ui-surface-solid);
+    border: 1px solid var(--ui-border);
+    border-top: none;
+    border-radius: 0 0 var(--ui-radius-row) var(--ui-radius-row);
+    font-size: var(--ui-fs-sm);
+    font-weight: var(--ui-fw-semibold);
+    color: var(--ui-text-label);
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: transform 0.24s var(--ui-ease), opacity var(--ui-fade) ease;
+}
+.sc-panel.placing .sc-strip { transform: translateY(0); opacity: 1; }
+
+.sc-aim { white-space: nowrap; }
+.sc-aim.ok { color: var(--ui-text); }
+.sc-keys { display: flex; align-items: center; gap: var(--ui-sp-2); white-space: nowrap; }
+.sc-keys kbd:not(:first-child) { margin-left: var(--ui-sp-3); }
+.sc-keys kbd {
+    font-family: var(--ui-font);
+    font-size: var(--ui-fs-xs);
+    font-weight: var(--ui-fw-semibold);
+    padding: 1px var(--ui-sp-3);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-border-hover);
+    border-radius: var(--ui-radius-xs);
+}
+
+/* How long the scene stays: pills up to the server's longest; editing adds Keep, with the time it has left. */
+.sc-stay {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-sp-4);
+    margin-top: var(--ui-sp-5);
+}
+.sc-left {
+    font-size: var(--ui-fs-xs);
+    font-weight: var(--ui-fw-semibold);
+    color: var(--ui-text-label);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.sc-left:empty { display: none; }
+.sc-stay-set { display: flex; flex-wrap: wrap; gap: var(--ui-sp-1); margin-left: auto; }
+.sc-stay-opt {
+    min-width: 34px;
+    height: 26px;
+    padding: 0 var(--ui-sp-3);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--ui-text-mid);
+    font-family: var(--ui-font);
+    font-size: var(--ui-fs-xs);
+    font-weight: var(--ui-fw-bold);
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.16s var(--ui-ease), color 0.16s var(--ui-ease);
+}
+.sc-stay-opt:hover { background: var(--ui-surface-hover-strong); color: var(--ui-text); }
+.sc-stay-opt.on, .sc-stay-opt.on:hover { background: var(--ui-pill); color: var(--ui-pill-ink); }
+.sc-panel.placing .sc-stay { display: none; }
+
+/* Report: the panel only asks what is wrong with the scene. */
+.sc-panel.reporting .sc-colors,
+.sc-panel.reporting .sc-picker,
+.sc-panel.reporting .sc-opts,
+.sc-panel.reporting .sc-stay,
+.sc-panel.reporting .sc-font-btn,
+.sc-panel.reporting .sc-fonts,
+.sc-panel.reporting .sc-btn-danger { display: none; }
+.sc-panel.reporting .sc-tabs { display: none; }
+
+/* Background: a small sample of each, as the scene's plate will look (html/scene draws the real ones). */
+.sc-bgs {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--ui-sp-4);
+    margin-top: var(--ui-sp-5);
+}
+.sc-bg-set { display: grid; grid-template-columns: repeat(7, 34px); gap: var(--ui-sp-2); }
+.sc-bg {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: #12151b;
+    color: #f1f2f4;
+    font-family: var(--ui-font);
+    font-size: 10px;
+    font-weight: var(--ui-fw-bold);
+    line-height: 1;
+    cursor: pointer;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    transition: outline-color 0.16s var(--ui-ease), transform 0.16s var(--ui-ease);
+}
+.sc-bg:hover { transform: translateY(-1px); outline-color: var(--ui-border-hover); }
+.sc-bg.on, .sc-bg.on:hover { outline-color: var(--ui-pill); }
+.sc-bg[data-bg="dark"] { border-color: rgba(255, 255, 255, 0.14); }
+.sc-bg[data-bg="none"] { background: rgba(255, 255, 255, 0.04); border: 1px dashed rgba(255, 255, 255, 0.22); }
+.sc-bg[data-bg="paper"] {
+    background:
+        linear-gradient(to right, transparent 6px, rgba(196, 62, 58, 0.55) 6px 7px, transparent 7px),
+        repeating-linear-gradient(to bottom, transparent 0 6px, rgba(72, 112, 160, 0.3) 6px 7px),
+        #efe9dc;
+    color: #1c1b18;
+}
+.sc-bg[data-bg="note"] { background: linear-gradient(315deg, transparent 6px, #f3d24f 6px); color: #1c1b18; border-radius: 2px; }
+.sc-bg[data-bg="note"]::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(315deg, transparent 50%, #c9a632 50%);
+}
+.sc-bg[data-bg="tape"] {
+    background: rgba(226, 212, 176, 0.96);
+    color: #1c1b18;
+    border-radius: 0;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 3px) 25%, 100% 50%, calc(100% - 3px) 75%, 100% 100%, 0 100%, 3px 75%, 0 50%, 3px 25%);
+}
+.sc-bg[data-bg="sign"] {
+    background:
+        radial-gradient(circle at 4px 4px, #a9b1bb 0 1.2px, transparent 1.6px),
+        radial-gradient(circle at calc(100% - 4px) 4px, #a9b1bb 0 1.2px, transparent 1.6px),
+        radial-gradient(circle at 4px calc(100% - 4px), #a9b1bb 0 1.2px, transparent 1.6px),
+        radial-gradient(circle at calc(100% - 4px) calc(100% - 4px), #a9b1bb 0 1.2px, transparent 1.6px),
+        linear-gradient(to bottom, #424a55, #2b3139);
+    border-color: #5d6672;
+}
+.sc-bg[data-bg="chalk"] { background: #25302a; border: 3px solid #6e4b2c; border-radius: 3px; }
+.sc-bg[data-bg="caution"] {
+    background:
+        linear-gradient(#141414, #141414) padding-box,
+        repeating-linear-gradient(45deg, #f2c230 0 4px, #151515 4px 8px) border-box;
+    border: 3px solid transparent;
+}
+.sc-bg[data-bg="police"] {
+    background: linear-gradient(to bottom, #141414 0 2px, transparent 2px calc(100% - 2px), #141414 calc(100% - 2px)), #f4cf14;
+    color: #141414;
+    border-radius: 0;
+}
+.sc-bg[data-bg="cardboard"] {
+    background: repeating-linear-gradient(90deg, rgba(90, 55, 20, 0.12) 0 1px, transparent 1px 4px), #c49a66;
+    color: #2a1a0c;
+    border-radius: 1px;
+}
+.sc-bg[data-bg="receipt"] {
+    background: #f7f5ef;
+    color: #1c1b18;
+    border-radius: 0;
+    font-family: 'Courier New', Consolas, monospace;
+    clip-path: polygon(0 0, 100% 0, 100% 80%, 90% 100%, 80% 80%, 70% 100%, 60% 80%, 50% 100%, 40% 80%, 30% 100%, 20% 80%, 10% 100%, 0 80%);
+}
+.sc-bg[data-bg="wood"] {
+    background: repeating-linear-gradient(178deg, rgba(40, 22, 8, 0.2) 0 1px, transparent 1px 4px), linear-gradient(#8a5d36, #6c4526);
+    border-color: #4a2f19;
+}
+.sc-bg[data-bg="danger"] { background: #b3231c; box-shadow: inset 0 0 0 2px #b3231c, inset 0 0 0 3px #f4f1ea; }
+.sc-bg[data-bg="screen"] {
+    background: repeating-linear-gradient(to bottom, rgba(120, 255, 160, 0.08) 0 1px, transparent 1px 3px), #0b140f;
+    border: 2px solid #2c3036;
+    color: #5fe0b0;
+    font-family: 'Courier New', Consolas, monospace;
+}
+.sc-panel.placing .sc-bgs, .sc-panel.reporting .sc-bgs { display: none; }
+.sc-bgs .sc-label { line-height: 24px; }
+#fontList { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--ui-sp-2); }
+
+/* Align: three line icons beside Size. */
+.sc-aligns { display: flex; align-items: center; gap: var(--ui-sp-4); }
+.sc-align-set { display: flex; gap: var(--ui-sp-1); }
+.sc-align {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--ui-radius-xs);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--ui-text-mid);
+    font-family: var(--ui-font);
+    font-size: var(--ui-fs-sm);
+    font-weight: var(--ui-fw-bold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.16s var(--ui-ease), color 0.16s var(--ui-ease);
+}
+.sc-align { width: 30px; }
+.sc-align svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sc-align:hover { background: var(--ui-surface-hover-strong); color: var(--ui-text); }
+.sc-align.on, .sc-align.on:hover { background: var(--ui-pill); color: var(--ui-pill-ink); }
+
+/* ============================================================================
+   The inventory's look (whip_core inventory.css, this server's own): the phone's ground rgb(22, 25, 33), slots in
+   rgb(32, 36, 46) with a faint edge, titles, labels, buttons and figures in Barlow Condensed ExtraBold Italic; what
+   the player types and the small notes stay in the plain face.
+   ============================================================================ */
+@font-face { font-family: 'Scene Title'; font-style: italic; font-weight: 800; font-display: block; src: url('../fonts/barlowcondensed-800i-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Scene Title'; font-style: italic; font-weight: 800; font-display: block; src: url('../fonts/barlowcondensed-800i-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+.sc-panel {
+    --sc-ground: rgb(22, 25, 33);
+    --sc-slot: rgb(32, 36, 46);
+    --sc-slot-hover: rgb(40, 45, 58);
+    --sc-edge: rgba(255, 255, 255, 0.07);
+    --sc-edge-hover: rgba(255, 255, 255, 0.2);
+    --sc-mid: rgba(255, 255, 255, 0.72);
+    --sc-title: 'Scene Title', var(--ui-font);
+}
+
+.sc-card,
+.sc-fonts,
+.sc-strip {
+    background: var(--sc-ground);
+    border-color: var(--sc-edge);
+}
+
+/* the title in capitals, like INVENTORY */
+.sc-title {
+    font-family: var(--sc-title);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 30px;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+}
+
+/* the labels and the figures, like the column labels and the weight */
+.sc-label,
+.sc-fonts-title,
+.sc-count,
+.sc-left {
+    font-family: var(--sc-title);
+    font-style: italic;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+.sc-label { font-size: 17px; color: var(--ui-text); }
+.sc-fonts-title { font-size: 15px; color: var(--sc-mid); }
+.sc-count { font-size: 17px; color: var(--sc-mid); }
+.sc-count.full { color: var(--ui-warning); }
+.sc-left { font-size: 15px; }
+
+/* buttons, tabs and pills in the title face, like the right-click menu */
+.sc-tab,
+.sc-btn,
+.sc-edit-btn,
+.sc-stay-opt,
+.sc-check-text {
+    font-family: var(--sc-title);
+    font-style: italic;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+.sc-tab, .sc-btn { font-size: 16px; }
+.sc-edit-btn, .sc-stay-opt { font-size: 15px; }
+.sc-check-text { font-size: 16px; }
+
+/* the text box and every small button as an inventory slot */
+.sc-field,
+.sc-picker {
+    background: var(--sc-slot);
+    border-color: var(--sc-edge);
+}
+.sc-field:focus-within { border-color: var(--sc-edge-hover); }
+
+.sc-tab,
+.sc-edit-btn,
+.sc-size,
+.sc-align,
+.sc-stay-opt {
+    background: var(--sc-slot);
+    border-color: var(--sc-edge);
+    color: var(--sc-mid);
+}
+.sc-tab:hover,
+.sc-edit-btn:hover,
+.sc-size:hover,
+.sc-align:hover,
+.sc-stay-opt:hover {
+    background: var(--sc-slot-hover);
+    border-color: var(--sc-edge-hover);
+    color: var(--ui-text);
+}
+.sc-tab.on, .sc-tab.on:hover,
+.sc-size.on, .sc-size.on:hover,
+.sc-align.on, .sc-align.on:hover,
+.sc-stay-opt.on, .sc-stay-opt.on:hover {
+    background: var(--ui-pill);
+    border-color: var(--ui-pill);
+    color: var(--ui-pill-ink);
+}
+
+.sc-btn-ghost { color: var(--sc-mid); }
+.sc-btn-ghost:hover { border-color: var(--sc-edge-hover); }
+
+.sc-font-opt:hover { background: var(--sc-slot-hover); }
+.sc-swatch.on { outline-color: var(--sc-ground); }
+.sc-swatch.own::after { background: var(--c, var(--sc-ground)); }
+.sc-bg[data-bg="dark"] { border-color: var(--sc-edge-hover); }
