@@ -11,4 +11,5 @@ Config = {
     AreaMax      = 5,       -- at most this many scenes within AreaRadius of each other (0: no limit)
     AreaRadius   = 10.0,    -- metres
     HistoryDays  = 14,      -- days /w → Scenes keeps the history of placed, edited and removed scenes
+    OpenKey      = '',      -- default key for "Scenes: open the panel" ('' = none; players bind it in Key Bindings → FiveM)
 }

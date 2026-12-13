@@ -3,7 +3,7 @@
 RP scenes for the [WHIP](https://whipfx.net) FiveM framework: a short text placed where the player looks, seen in the
 world by everyone near it.
 
-- **`/scene`** opens the panel. Write up to 3 lines, then place the text where you look.
+- **`/scene`**, or a key of your own, opens the panel. Write up to 3 lines, then place the text where you look.
   - **Facing you** (turns to every viewer) or **on the surface** (lies on a wall, floor or table like a sticker).
     Press `Tab` to switch.
   - 15 fonts, 14 backgrounds (paper, note, tape, police tape, cardboard, receipt, wood, chalk, screen and more), text
@@ -64,6 +64,9 @@ The same defaults are in `config.lua`.
   scenes-per-area limit.
 
 ## Keys
+
+To open the panel with a key, bind **Scenes: open the panel** in Settings → Key Bindings → FiveM. It has no key by
+default; a server can give it one with `OpenKey` in `config.lua` (players who already bound it keep theirs).
 
 | While placing | |
 |---|---|

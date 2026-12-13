@@ -234,7 +234,7 @@ local function inputFree()
 end
 
 RegisterNetEvent('whip_scenes:open', function()
-    if open or not inputFree() or open then return end
+    if open or not inputFree() then return end
     open, text, busy, hit, aiming = true, '', false, nil, nil
     gen = gen + 1
     local colors = Config.Colors and true or false
@@ -415,6 +415,13 @@ end)
 AddEventHandler('whip_core:ui:cleanScreen', function(state)
     if type(state) == 'table' and state.on then close() end
 end)
+
+RegisterCommand('+whip_scenes', function()
+    if open or Whip.core:IsGameInputFree() == false then return end
+    ExecuteCommand('scene')
+end, false)
+RegisterCommand('-whip_scenes', function() end, false)
+RegisterKeyMapping('+whip_scenes', 'Scenes: open the panel', 'keyboard', Config.OpenKey or '')
 
 AddEventHandler('whip_core:player:died', close)
 AddEventHandler('whip_core:player:logout', close)
